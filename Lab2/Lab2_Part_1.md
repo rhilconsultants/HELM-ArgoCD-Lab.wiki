@@ -2,9 +2,9 @@
 
 ## In this lab we will Add More Features to our HELM Chart
 
-1. Add a ConfigMap with the HTML file and inject it into the Application Deployment.
+1. Add a ConfigMap with the HTML file and inject it to the Application Deployment.
 
-   Let's create a new File named ConfigMap.yaml in our Helm chart templates folder
+   Lets create a new File named ConfigMap.yaml in our Helm chart templates folder
 
    ```Bash
    cd helm/templates
@@ -50,7 +50,7 @@
        </nav>
            <div class="jumbotron"  style="padding:40px;">
              <h1>Hello, world!</h1>
-             <p>This is a simple Hello World Web Page, this message will be modified.</p>
+             <p>This is a simple hello World Web Page, this message will be modiifed.</p>
              <p><a class="btn btn-primary btn-lg" href="/liveliness/400" role="button">Not Healty</a></p>
              <p><a class="btn btn-primary btn-lg" href="/health/liveliness" role="button">Check liveliness</a></p>
              <p><a class="btn btn-primary btn-lg" href="/health/readiness" role="button">Check readiness</a></p>
@@ -84,12 +84,12 @@
          ...
              volumeMounts:
              - name: index-html
-               mountPath: /tmp/html # this will mount the html.index file to its application location
+               mountPath: /tmp/html # this will mount the html.index file to it application location
          ...
    ...
    ```
 
-   Add, Commit, and Push the new Update to the Git Repository
+   Add, Commit and Push the new Update to the Git Repository
 
    ```Bash
    git add .
@@ -97,15 +97,15 @@
    git push
    ```
 
-2. go to ArgoCD UI and see if the change has been updated.
+2. go to ArgoCD ui and see if the change has been updated.
 
    Navigate to the Application URL and see the new Page.
    ![Web1](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab2-part1-web1.png?raw=true)
 
-3. Now we will Generate the Config map Data directly from the html itself.
+3. Now we will Generate the Config map Data directly from the html it self.
 
    - Navigate to the ConfigMap.yaml in the helm/template folder.
-   - Change the ConfigMap as follows.
+   - Change the ConfigMap as following.
 
    ```YAML
    apiVersion: v1
@@ -117,15 +117,15 @@
    {{ (.Files.Glob "html/*").AsConfig | indent 2 }}
    ```
 
-   We set the source of the file to a html folder inside the HELM chart.
+   We set the source of the file to a html folder in side the HELM chart.
 
-   - Due to HELM Limitations we need to copy our HTML file into our HELM chart
+   - Do to HELM Limitation we need to copy our HTML file into our HELM chart
 
    ```Bash
    cp -r src/html helm/
    ```
 
-   Add, Commit, and Push the new Update to the Git Repository
+   Add, Commit and Push the new Update to the Git Repository
 
    ```Bash
    git add .
@@ -133,15 +133,15 @@
    git push
    ```
 
-4. Go to the ArgoCD UI refresh and check if the ConfigMap has been updated.
+4. Go to the ArgoCD ui and refresh and check if the ConfigMap has been updated.
 
    - See that we now have a ConfigMap item in the argoCD.
    - Refresh or access the URL and see if anything changed
 
-5. Because that helm doesn't update the deployment for the ConfigMap updates, Delete the pod from the argoCD ui, and wait for it to start again.
+5. Because that helm dont update the deployment for the ConfigMap updates, Delete the pod from the argoCD ui, and wait for it to start again.
 
    - after the new pod has started
-   - Access the URL again.
+   - Access the url again.
    ![web2](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab2-part1-web2.png?raw=true)
 
 ## Congertes You finshed Part 1 of Lab 2
