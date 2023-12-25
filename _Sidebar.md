@@ -9,11 +9,11 @@
 
 ## Lab2
 
-- [Part 1](Lab2/Part1.md)
-- [Part 2](Lab2/Part2.md)
-- [Part 3](Lab2/Part3.md)
+- [Part 1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab2_Part_1)
+- [Part 2](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab2_Part_2)
+- [Part 3](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab2_part_3)
 
 ## Lab3
 
-- [Lab-1](Lab3/Lab-1.md)
-- [Lab2](Lab3/Lab2.md)
+- [Lab-1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_Part1)
+- [Lab-2](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_part2)
