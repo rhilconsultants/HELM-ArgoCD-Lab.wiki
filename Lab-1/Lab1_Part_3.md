@@ -332,4 +332,4 @@ git push
 
 ## Great Jog You have Finished Part 3
 
-### If you have finished go do the Bouns Lab [Here](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/blob/main/Lab1/Bonus_Lab.md)
+### If you have finished go do the Bouns Lab
