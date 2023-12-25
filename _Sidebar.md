@@ -2,10 +2,10 @@
 
 ## Lab-1
 
-- [Part 1](Lab-1/HELM‐ArgoCD‐Lab-1‐Part‐1.md)
-- [Part 2](Lab-1/HELM‐ArgoCD‐Lab-1‐Part‐2.md)
-- [Part 3](Lab-1/HELM‐ArgoCD‐Lab-1‐Part‐3.md)
-- [Bonus Part](Lab-1/HELM‐ArgoCD‐Lab-1‐Bonus.md)
+- [Part 1](Lab-1/HELM‐ArgoCD‐Lab1‐Part‐1.md)
+- [Part 2](Lab-1/HELM‐ArgoCD‐Lab1‐Part‐2.md)
+- [Part 3](Lab-1/HELM‐ArgoCD‐Lab1‐Part‐3.md)
+- [Bonus Part](Lab-1/HELM‐ArgoCD‐Lab1‐Bonus.md)
 
 ## Lab2
 
