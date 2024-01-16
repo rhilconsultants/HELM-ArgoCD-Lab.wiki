@@ -8,7 +8,7 @@
 
 ### We will edit some parts in the helm folder and also edit the sub chart
 
-1. In the Helm folder in our source helm package add the following annotation, and add the value of it to the value file.
+1. In the Helm folder in our source helm package add the following annotation, and add the value of it to the Deployment.yaml file.
 
    ```YAML
    metadata:
@@ -37,7 +37,7 @@
 
     ```YAML
     annotations:
-      '{{ .Values.argocd.syncwave.configmap }}'
+      argocd.argoproj.io/sync-wave: '{{ .Values.argocd.syncwave.configmap }}'
     ```
 
     add this new values to the value file, in both helm and sub_chart folder like this:
