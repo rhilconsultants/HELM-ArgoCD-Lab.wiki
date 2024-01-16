@@ -17,7 +17,7 @@
       argocd.argoproj.io/sync-wave: '{{ .Values.argocd.syncwave.deployment }}'
    ```
 
-update the values file with the new key and values
+    update the values file with the new key and values
 
    ```YAML
    argocd:
