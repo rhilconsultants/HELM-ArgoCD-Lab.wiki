@@ -108,7 +108,7 @@
 
    - add, commit and push to the git.
 
-   - Sync the sub-cahrt application, and check the test-url job pod log, it should print "healty"
+   - Sync the sub-cahrt application, and check the test-url job pod log, it should print "healthy"
    - change the args and add a new env variable to the job.
 
    ```YAML
