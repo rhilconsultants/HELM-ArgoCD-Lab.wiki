@@ -103,7 +103,7 @@ for this step you need to make your github account token, [How to create github 
 
 6. Now we will add a 2nd sub chart based on the same Chart package that we created.
 
-    - edit the Chart.yaml file, add a 2nd ependencies:
+    - edit the Chart.yaml file, add a 2nd dependencies:
 
     ```YAML
     - name: workshop-test
@@ -112,10 +112,9 @@ for this step you need to make your github account token, [How to create github 
       alias: deploy2
     ```
 
-    - edit the values.yaml file, add a the deploy2 section:
+    - edit the values.yaml file, add the deploy2 section:
 
     ```YAML
-    ---
     deploy2: 
       ReplicaNumber: 1
 
@@ -128,7 +127,7 @@ for this step you need to make your github account token, [How to create github 
         servicePort: 8080
     ```
 
-    After this sync or refresh our sub-chart argo application, it will create a 2nd deployment service route and config-map.
+    After this sync or refresh of our sub-chart argo application, it will create a 2nd deployment service route and config-map.
 
     it should look like this:
 
