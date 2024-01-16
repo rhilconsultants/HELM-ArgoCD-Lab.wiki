@@ -122,7 +122,7 @@
    - add to the values.yaml the following section, on the top part of the file:
 
    ```YAML
-   test: Healty
+   test: Healthy
    ---
    ```
 
