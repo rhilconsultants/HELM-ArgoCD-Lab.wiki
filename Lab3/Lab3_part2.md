@@ -123,7 +123,6 @@
 
    ```YAML
    test: Healthy
-   ---
    ```
 
    - Sync the Sub-chart and follow the test-url Job
