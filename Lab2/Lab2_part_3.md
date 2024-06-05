@@ -107,7 +107,7 @@ for this step you need to make your github account token, [How to create github 
 
     ```YAML
     - name: workshop-test
-      repository: "oci://ghcr.io/tal-hason/helm"
+      repository: "oci://ghcr.io/<<GitHub-User>>/helm"
       version: 1.0.1
       alias: deploy2
     ```
