@@ -6,7 +6,7 @@
 
 ---
 
-### We will edit some parts in the helm folder and also edit the sub chart
+### We will edit some parts in the helm folder and also edit the sub-chart
 
 1. In the Helm folder in our source helm package add the following annotation, and add the value of it to the Deployment.yaml file.
 
@@ -25,14 +25,14 @@
         deployment: 5
    ```
 
-   - Update the Chart.yaml Version to 1.0.2 package the chart and push it to the ghcr registry.
+   - Update the Chart.yaml Version to 1.0.1 package the chart and push it to the ghcr registry.
 
-   - add this value also to the value file in the sub_chart as following:
+   - add this value also to the value file in the sub_chart as follows:
    - deploy1, with value 5
    - deploy2, with value 10
-   - update the Chart.yaml in the sub_chart folder with the new chart version 1.0.2
+   - update the Chart.yaml in the sub_chart folder with the new chart version 1.0.1
 
-   - Push to git and See what happens, Open the Helm application in the ArgoCD UI and follow the sync steps, notice the flow of the sync.
+   - Push to git and See what happens, Open the Helm sub-chart application in the ArgoCD UI and follow the sync steps, notice the sync flow.
 
    - Go to the ConfigMap.yaml file under helm/templates
      - Add the following section:
@@ -51,30 +51,30 @@
         configmap: 1
     ```
   
-   - Change the chart version under helm to 1.0.3, package it and push to ghcr registry.
-   - Update the Chart.yaml under sub_chart with the new dependencies version that we created.
+   - Change the chart version under helm to 1.0.2, package it and push to ghcr registry.
+   - Update the Chart.yaml under sub_chart with the new dependencies version we created.
 
    - in the helm folder update the index.html file
       - Update the index.html file again and see what happens.
         - Replace "testing automated rollout" with "ArgoCD SyncWaves"
-        - update the Chart.yaml file with a new version 1.0.4
+        - update the Chart.yaml file with a new version 1.0.3
         - package and push the new chart to ghcr.
-        - update the chart.yaml in the sub_chart folder with the new version 1.0.4
+        - update the chart.yaml in the sub_chart folder with the new version 1.0.3
    Add, Commit and Push to the git.
 
-   make other change to the index.html file ,add another header.
+   make other changes to the index.html file, add another header.
 
      ```html
      <h3>Testing sync waves</h3>
      ```
 
-   - Update the chart version in the helm folder with a new version 1.0.5
-   - Package the new version and push it to the ghcr registery
-   - update the Chart.yaml file under sub_chart folder, edit the version only to deploy1 dependency with the new chart 1.0.5
+   - Update the chart version in the helm folder with a new version 1.0.4
+   - Package the new version and push it to the ghcr registry
+   - update the Chart.yaml file under sub_chart folder, edit the version only to deploy1 dependency with the new chart 1.0.4
    - push the new change and watch the flow in the ArgoCD.
-   - access both deploy1 and deploy2 route to see if they have diffrent HTML file.
+   - access both the deploy1 and deploy2 routes to see if they have different HTML files.
 
-2. Let's add a Job that curl the service and check if it works, we will add this job in our sub_chart template
+2. Let's add a Job that curls the service and checks if it works, we will add this job in our sub_chart template
 
    - Create the following job.yaml, in the sub_chart/templates folder.
 
@@ -108,7 +108,7 @@
 
    - add, commit and push to the git.
 
-   - Sync the sub-cahrt application, and check the test-url job pod log, it should print "healthy"
+   - Sync the sub-chart application, and check the test-url job pod log, it should print "healthy"
    - change the args and add a new env variable to the job.
 
    ```YAML
@@ -135,7 +135,7 @@
 
    - Set the key, test: Healty, in the values.yaml file
 
-   - Now let's add a syncFail job that will create a new issue in our GitHub repo, create a new file named notification.yaml in the sub_chart/templates folder edit with the following
+   - Now let's add a syncFail job that will create a new issue in our GitHub repo, create a new file named notification.yaml in the sub_chart/templates folder and edit with the following
 
    ```YAML
    apiVersion: batch/v1
@@ -160,7 +160,7 @@
      backoffLimit: 1
    ```
 
-   - create a new file name gh-details.yaml, for this step you need to make your github account token, [How to create github token](https://docs.github.com/en/enterprise-server@3.4/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+   - create a new file name gh-details.yaml, for this step, you need to make your GitHub account token, [How to create GitHub token](https://docs.github.com/en/enterprise-server@3.4/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
 
    ```YAML
    apiVersion: v1
@@ -190,9 +190,9 @@
    ![ArgoCD App params](https://raw.githubusercontent.com/rhilconsultants/Application-Deployment-Workshop/main/Class%20artifacts/lab3-part2-ui.png)
 
    - sync the application again...
-      - if every thing was successfull the test-url job should completed succeffully.
-      - Change the value of test in the values.yaml file to "fail" so the url-test job will fail.
-      - Click the refersh and then Sync buttons in the ArgoCD UI
-      - After the Sync finish see if there is a new Issue in the GitHub Portal.
+      - if everything was successful the test-url job should completed successfully.
+      - Change the value of the test in the values.yaml file to "fail" so the url-test job will fail.
+      - Click the refresh and then Sync buttons in the ArgoCD UI
+      - After the Sync finishes see if there is a new Issue in the GitHub Portal.
 
 ## Hope you enjoyed 🤪
