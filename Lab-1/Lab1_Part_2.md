@@ -4,7 +4,7 @@
 
 ### Part 2 let's Deploy our Application using YAML Files and see if it works
 
-#### 1. Create a new folder named yaml in the repo root folder
+#### 1. Create a new folder named yaml in the repo Application folder
 
 ```Bash
 mkdir yaml
@@ -17,24 +17,24 @@ cd yaml
 touch deployment.yaml route.yaml service.yaml
 ```
 
-#### 3. Open the deployment.yaml file in VScode(Codespaces) and create a deployment manifest, Dont forget to edit with your Lab UserName (From the table), and the image name and tag from Quay
+#### 3. Open the deployment.yaml file in VScode(Codespaces) and create a deployment manifest, Don't forget to edit with your Lab UserName (From the table), and the image name and tag from Quay
 
 ```YAML
 kind: Deployment
 apiVersion: apps/v1
 metadata:
-# set your lab user name
+# Set your lab user name
   name: <userName>-hello-world
 spec:
   replicas: 3
   selector:
     matchLabels:
-# set your lab user name
+# Set your lab user name
       app: <userName>-hello-world
   template:
     metadata:
       labels:
-# set your lab user name
+# Set your lab user name
         app: <userName>-hello-world
     spec:
       containers:
@@ -57,13 +57,13 @@ spec:
   revisionHistoryLimit: 10
 ```
 
-#### 4. Open the service.yaml file in VScode and create a route manifest, Dont forget to edit with your lab UserName
+#### 4. Open the service.yaml file in VScode and create a service manifest, Don't forget to edit with your lab UserName
 
 ```YAML
 kind: Service
 apiVersion: v1
 metadata:
-# set your user name
+# Set your user name
   name: <userName>-hello-world
 spec:
   ports:
@@ -71,11 +71,11 @@ spec:
       port: 8080
       targetPort: 8080
   selector:
-# set your user name
+# Set your user name
     app: <userName>-hello-world
 ```
 
-#### 5. open the route.yaml file in VScode and create a route manifest, Dont forget to edit with your lab UserName
+#### 5. Open the route.yaml file in VScode and create a route manifest, Dont forget to edit with your lab UserName
 
 ```YAML
 kind: Route
@@ -94,7 +94,7 @@ spec:
   wildcardPolicy: None
 ```
 
-add,commit, and push the new files to the git repo
+Add, commit, and push the new files to the git repo
 
 ```bash
 git add.
@@ -107,25 +107,25 @@ git push
 i. Open your ArgoCD instance via the link found in the Dashboard
 
 > 1. Create a new Application.
-> 2. enter your Application name as the Following "{lab-userName}-hello-world".
+> 2. Enter your Application name as the Following "{lab-userName}-hello-world".
 > 3. Enter your GitHub repo Url.
-> 4. select the branch that you are working on (i.e "main").
-> 5. select the "Application/yaml/" folder.
-> 6. select the "in-cluster / 'https://kubernetes.default.svc'"
+> 4. Select the branch that you are working on (i.e "main").
+> 5. Select the "Application/yaml/" folder.
+> 6. Select the "in-cluster / 'https://kubernetes.default.svc'"
 > 7. Enter your application namespace - "user{number}-application".
 > 8. Under sync policy, leave it manual for now.
 > 9. Click on Create.
 
-and wait for the application will show on the UI
+And wait for the application will show on the UI
 
-ii. click on the application and then click the "Sync" button,and wait for the application to deploy to the cluster
+ii. Click on the application and then click the "Sync" button,and wait for the application to deploy to the cluster
 
-iii. try to find the URL for the application and access it from your browser.(Sometimes due to UI issues in ArgoCD the Route will disappear, so go to the Openshift Console, Developer, Topology, and click the Arrow near the Application.)
+iii. Try to find the URL for the application and access it from your browser.(Sometimes due to UI issues in ArgoCD the Route will disappear, so go to the Openshift Console, Developer, Topology, and click the Arrow near the Application.)
 
-- go to the route box in the application diagram in the argocd UI.
-- Click on it and look at the Live Menifast
+- Go to the route box in the application diagram in the argocd UI.
+- Click on it and look at the Live Manifest
 
-it should look like this:
+It should look like this:
 
 ```YAML
 apiVersion: route.openshift.io/v1
@@ -149,14 +149,14 @@ spec:
   wildcardPolicy: None
 ```
 
-- find the 'host:' key and copy the URL to the browser, with "http://" before the url.
+- Find the 'host:' key and copy the URL to the browser, with "http://" before the url.
 
-we should see our web site
+We should see our website
 ![hello-world](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab1-part-1-web.png)
 
-### 7. now that we have our application running on our Openshift Cluster, now we will create a HTML web and serve it from our Deployment
+### 7. Now that we have our application running on our Openshift Cluster, now we will create a HTML web and serve it from our Deployment
 
-1. return to our src folder and create a new folder named html inside it.
+1. Return to our src folder and create a new folder named html inside it.
 
       ```Bash
       cd src
@@ -205,7 +205,7 @@ we should see our web site
     </html>
   ```
 
-- add ,commit and push our new file.
+- Add ,commit and push our new file.
 
     ```Bash
     git add .
@@ -213,7 +213,7 @@ we should see our web site
     git push
     ```
 
-- update our NodeJS with this Application, Open app.js File and replace with this new code block
+- Update our NodeJS with this Application, open app.js File and replace with this new code block
 
   ```js
   const express = require('express');
@@ -278,7 +278,7 @@ we should see our web site
   console.log(`Running at Port ${port}`);
   ```
 
-- add ,commit and push our new file.
+- Add ,commit and push our new file.
 
   ```Bash
   git add .
@@ -288,9 +288,9 @@ we should see our web site
 
 ### 8. Build a new image and push it to the registry
 
-1. navigate to the Dockerfile location.
+1. Navigate to the Dockerfile location.
 
-    1. now we will add a .dockerignore file so the image will be slimmer
+    1. Now we will add a .dockerignore file so the image will be slimmer
 
         ```Bash
         touch .dockerignore
@@ -303,7 +303,7 @@ we should see our web site
         docker build . -t quay.io/<quay-userName>/<imageName>:v2
         ```
 
-2. push the new image to the quay registry:
+2. Push the new image to the quay registry:
 
       ```Bash
       docker push quay.io/<quay-userName>/<imageName>:v2
@@ -327,11 +327,11 @@ git push
 ```
 
 - Click on Sync to Update the Openshift Cluster.
-- wait for the pods to rollout and the new ver. had been deployed
-- test the URL again to see the new Web Page.
+- Wait for the pods to rollout and the new ver. had been deployed
+- Test the URL again to see the new Web Page.
 
 ![Web application v2](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab1-part-2-web.png)
 
-## Great Jog You have Finished Part 2
+## Great Job You have Finished Part 2
 
 ### Now you can start part 3
