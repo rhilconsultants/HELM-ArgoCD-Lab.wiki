@@ -4,13 +4,13 @@
 
 1. Create a new Application Deployment files:
 
-   - create a new folder named  "blue-green" in the root of the repo.
+   - Create a new folder named  "blue-green" in the root of the repo.
 
      ```Bash
      mkdir blue-green
      ```
 
-   - Create a Helm Chart in the folder"
+   - Create a Helm Chart in the folder
 
      ```Bash
      touch blue-green/Chart.yaml
@@ -27,7 +27,7 @@
    appVersion: "1.0.0"
    ```
 
-   create values.yaml file:
+   Create values.yaml file:
 
    ```YAML
    deployment:
@@ -43,7 +43,7 @@
      mkdir blue-green/templates
      ```
 
-   - under it create the following files:
+   - Under it create the following files:
 
     deployment.yaml
 
@@ -137,7 +137,7 @@
     > Note that the blue-green service has 0 weight so no traffic will be transported to it
     > The route object supports up to 3 Backends services!!
 
-   add, commit, and push the file to the git repo
+   Add, commit, and push the file to the git repo
 
      ```bash
      git add.
@@ -160,15 +160,15 @@
 
    Click create!
 
-   wait for the sync to complete and then open the new route URL in the browser
+   Wait for the sync to complete and then open the new route URL in the browser
 
-   refresh several times and see if the web page changes.
+   Refresh several times and see if the web page changes.
 
-3. change route weights for services.
+3. Change route weights for services.
 
-   - edit the values.yaml
+   - Edit the values.yaml
 
-   add a new array under deployment
+   Add a new array under deployment
 
    ```YAML
      - name: green
@@ -183,12 +183,12 @@
      git push
      ```
 
-   wait for argo to refresh and sync or just sync it manually.
+   Wait for argo to refresh and sync or just sync it manually.
 
-   now wait for the bobbles you should have blue and green bubbles.
+   Now wait for the bobbles you should have blue and green bubbles.
 
-   add a 3rd color (i.e. "yellow) and see what happens.
+   Add a 3rd color (i.e. "yellow) and see what happens.
 
-   play with the service wights and see what happens to the bubbles on the page.
+   Play with the service wights and see what happens to the bubbles on the page.
 
 ## Great Job You have Finished the Bonus Lab
