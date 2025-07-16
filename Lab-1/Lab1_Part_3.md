@@ -6,13 +6,13 @@
 
 #### 1. Create a Helm Chart for our application
 
-1. create a folder in the root folder of our application.
+1. Create a folder in the root folder of our application.
 
    ```Bash
    mkdir helm
    ```
 
-2. enter the "helm" folder and create the following.
+2. Enter the "helm" folder and create the following.
 
    - Chart.yaml
    - values.yaml
@@ -34,7 +34,7 @@
 
    ```YAML
    apiVersion: v2
-   name: <<Name of Your Reposity>>
+   name: <<Name of Your Repository>>
    description: A Helm chart for Kubernetes
    type: application
    version: 1.0.0
@@ -44,14 +44,14 @@
 5. Edit the "templates/Deployment.yaml" file as Following:
 
    - the value of "metadata: -> name:" change to {{ .Chart.Name }}
-   - the value of "spec: -> replica:" cchange to {{ .Values.ReplicaNumber }}
+   - the value of "spec: -> replica:" change to {{ .Values.ReplicaNumber }}
    - the value of "spec: -> selector: -> matchLabels: change to {{ .Chart.Name }}
-   - the value of "spec: -> emplate: -> metadata: -> labels: -> app:" change to {{ .Chart.Name }}
-   - the value of "spec: -> contianer: -> name:" change to {{ .Chart.Name }}
-   - the value of "spec: -> contianer: -> ports: -> containerPort:" change to {{ .Values.containers.containerPort }}
-   - the value of "spec: -> contianer: -> image:" change to {{ .Values.containers.image }}:{{ .Values.containers.tag }}
+   - the value of "spec: -> template: -> metadata: -> labels: -> app:" change to {{ .Chart.Name }}
+   - the value of "spec: -> container: -> name:" change to {{ .Chart.Name }}
+   - the value of "spec: -> container: -> ports: -> containerPort:" change to {{ .Values.containers.containerPort }}
+   - the value of "spec: -> container: -> image:" change to {{ .Values.containers.image }}:{{ .Values.containers.tag }}
 
-   the edited file should look like this:
+   The edited file should look like this:
 
      ```YAML
      kind: Deployment
@@ -88,7 +88,7 @@
        revisionHistoryLimit: 10
      ```
 
-   add, commit, and push the file to the git repo
+   Add, commit, and push the file to the git repo
 
      ```bash
      git add.
@@ -103,7 +103,7 @@
    - The value of "spec: -> ports: -> port" change it to {{ .Values.service.servicePort }}
    - The value of "spec: -> ports: -> targetPort" change it to {{ .Values.containers.containerPort }}
 
-   the edited file should look like this:
+   The edited file should look like this:
 
      ```YAML
      kind: Service
@@ -119,7 +119,7 @@
          app: {{ .Chart.Name }}
      ```
 
-   add, commit, and push the file to the git repo
+   Add, commit, and push the file to the git repo
 
      ```bash
      git add.
@@ -150,7 +150,7 @@
        wildcardPolicy: None
      ```
 
-   add, commit, and push the file to the git repo
+   Add, commit, and push the file to the git repo
 
      ```bash
      git add.
@@ -160,8 +160,8 @@
 
 8. Edit the values.yaml file according to our template values.
 
-   - every section that we edited that has the {{ .Values }} in it need to be in the values file or entered manually with the --set option.
-   - the {{ .Chart.Name }} value is created from the release of the chart creation.
+   - Every section that we edited that has the {{ .Values }} in it need to be in the values file or entered manually with the --set option.
+   - The {{ .Chart.Name }} value is created from the release of the chart creation.
    - Open the values.yaml file and create the following Context:
 
      ```YAML
@@ -176,7 +176,7 @@
        servicePort: 8080
      ```
 
-   add, commit, and push the file to the git repo
+   Add, commit, and push the file to the git repo
 
      ```bash
      git add.
@@ -190,7 +190,7 @@
    helm template user{n}-hello-world .
    ```
 
-   in the output, we will get all our template Yaml rendered with our values from the values.yaml
+   In the output, we will get all our template Yaml rendered with our values from the values.yaml
 
    For example:
 
@@ -259,22 +259,22 @@
 
 10. Create an ArgoCD application for the HELM Chart.
 
-    - in the ArgoCD UI Click "+ NEW APP"
-    - fill in the field as follows:
+    - In the ArgoCD UI Click "+ NEW APP"
+    - Fill in the field as follows:
 
       - Application Name: user{n}-hello-chart
       - Project Name: default
       - Sync Policy: Automatic and check the prune and auto-heal checkboxes
       - Repository URL, copy your git clone URL.
-      - revision: main
+      - Revision: main
       - Path: Application/helm/
       - Destination: '<https://kubernetes.default.svc>'
       - Namespace: user{n}-application
 
-    and click Create.
+    And click Create.
 
-    - wait a few seconds for the deployment to finish.
-    - find the URL for the new application
+    - Wait a few seconds for the deployment to finish.
+    - Find the URL for the new application
 
 11. Build a New image for our Helm Chart Application.
 
@@ -286,7 +286,7 @@
       "< img src="<https://redhat-scholars.github.io/argocd-tutorial/argocd-tutorial/_images/argocd-sync-flow.png>" >"
     - Don't forget to clean the white spaces after "<" and before ">" of the new image.
 
-add, commit, and push the file to the git repo
+Add, commit, and push the file to the git repo
 
 ```bash
 git add.
@@ -306,7 +306,7 @@ docker build . -t quay.io/(quay-userName)/(imageName):chart_v1
 docker push quay.io/(quay-userName)/(imageName):chart_v1
 ```
 
-and wait for it to finish
+And wait for it to finish
 
 - Open our values.yaml file and update the container.tag value to "chart_v1"
 
@@ -317,7 +317,7 @@ containers:
   tag: 'chart_v1'
 ```
 
-add, commit, and push the file to the git repo
+Add, commit, and push the file to the git repo
 
 ```bash
 git add.
@@ -325,11 +325,11 @@ git commit -m "edited the HELM values.yaml file with new image tag version"
 git push
 ```
 
-- wait for ArgoCD to refresh by itself(240 sec) or refresh it manually, but this time it will sync by itself.
-- wait for the deployment rollout to be completed and refresh the URL.
+- Wait for ArgoCD to refresh by itself(240 sec) or refresh it manually, but this time it will sync by itself.
+- Wait for the deployment rollout to be completed and refresh the URL.
 
 ![Helm-Chart-web](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab1-part-3-web.png)
 
-## Great Jog You have Finished Part 3
+## Great Job You have Finished Part 3
 
-### If you have finished go do the Bouns Lab
+### If you have finished go do the Bonus Lab
