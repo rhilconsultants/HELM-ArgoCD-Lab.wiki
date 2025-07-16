@@ -28,7 +28,7 @@ Fill in the fields:
 - entrypoint = app.js
 - all the rest leave empty
 
-#### 3. open the file in VScode(codespaces) and create a basic web application
+#### 3. Open the file in VScode(codespaces) and create a basic web application
 
 ```js
 const express = require('express');
@@ -53,13 +53,13 @@ npm install express router
 node app.js
 ```
 
-the codespaces environment will notify you with a link to the Application access or you can:
+The codespaces environment will notify you with a link to the Application access or you can:
 
 ```Bash
 curl http://localhost:8080
 ```
 
-add a .gitignore to the root folder to not sync the Node Modules folder.
+Add a .gitignore to the root folder to not sync the Node Modules folder.
 
 ```Bash
 cd ..
@@ -75,7 +75,7 @@ git commit -m "hello-world app"
 git push
 ```
 
-#### 5. now let's build a Container for our app and push it to our quay.io image registry
+#### 5. Now let's build a Container for our app and push it to our quay.io image registry
 
 i. Create a Dockerfile in our Home folder
 
@@ -92,17 +92,17 @@ FROM registry.access.redhat.com/ubi8/nodejs-16
 WORKDIR /tmp
 
 USER root
-# copy packge.json to the workdir
+
+# Copy package.json to the workdir
 COPY src/package*.json ./
 
-
-# install npm dependencies
+# Install npm dependencies
 RUN npm install && npm audit fix --force
 
-# Copy the application file to the 
+# Copy the application file to the working directory
 COPY src .
 
-# create local env varibel for the PORT
+# Create local env variable for the PORT
 ENV PORT 8080
 
 USER 1001
@@ -111,23 +111,23 @@ EXPOSE 8080
 CMD [ "node", "app.js" ]
 ```
 
-iii. build the container image
+iii. Build the container image
 
 ```Bash
 docker build . -t quay.io/<quay-userName>/<imageName>:v1
 ```
 
-and wait for it to finish
+And wait for it to finish
 
-navigate to <www.quay.io>, and login with your quay username and password
+Navigate to <www.quay.io>, and login with your quay username and password
 
 - Click on "+ Create New Repository".
-- enter the image name you enter in the docker build step.
+- Enter the image name you enter in the docker build step.
 - Select public
 - Select (Empty repository)
 - Click "Create Public Repository"
 
-iiii. push the image to the quay.io registry
+iiii. Push the image to the quay.io registry
 
 ```Bash
 $ docker login -u <userName> -p <Password> quay.io
@@ -148,6 +148,6 @@ git commit -m "added Dockerfile"
 git push
 ```
 
-## Great Jog You have Finished Part 1
+## Great Job You have Finished Part 1
 
 ### Now you can start part 2
