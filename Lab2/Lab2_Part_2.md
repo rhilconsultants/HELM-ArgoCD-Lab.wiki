@@ -24,11 +24,11 @@
                          path: /health/readiness # this check the application url path
                          port: {{ .Values.containers.containerPort  }} # In which port the Application is listening
                          scheme: HTTP
-                       initialDelaySeconds: 1 # the time is waiting befor testing the application path
+                       initialDelaySeconds: 1 # the time is waiting before testing the application path
                        timeoutSeconds: 1 # the time for timeout
-                       periodSeconds: 10 # the abount of time to wait between checks
-                       successThreshold: 1 # count to decalre seccessfull 
-                       failureThreshold: 3 # count to decalre failure 
+                       periodSeconds: 10 # the amount of time to wait between checks
+                       successThreshold: 1 # count to declare successful 
+                       failureThreshold: 3 # count to declare failure 
                  ...
    ```
 
@@ -51,10 +51,10 @@
                    ...
    ```
 
-3. For improve transperasy of our application we can set an Enviorment variable with the Port Number of the application.
+3. For improve transparency of our application we can set an environment variable with the Port Number of the application.
 
-   - in our application we also preperd it to consume Enviourment variable for the Application port
-   - Lets add this variable to the deployment, and occupay it with our Value of port from the HELM Chart
+   - In our application we also prepared it to consume environment variable for the Application port
+   - Lets add this variable to the deployment, and occupy it with our Value of port from the HELM Chart
 
    ```YAML
    ...           
@@ -119,7 +119,7 @@
    git push
    ```
 
-5. Refrash the argoCD ui and let the application sync.
+5. Refresh the argoCD UI and let the application sync.
 
    - Now refresh or Open the URL again to see the new website.
    ![Testing Probes](https://raw.githubusercontent.com/rhilconsultants/Application-Deployment-Workshop/main/Class%20artifacts/lab2-part2-web1.png)
@@ -178,7 +178,7 @@
    </html>
    ```
 
-   - push the updated html file to the repo.
+   - Push the updated html file to the repo.
 
    ```Bash
    git add .
@@ -186,16 +186,16 @@
    git push
    ```
 
-   - refresh the argoCD and delete the Pod.
-   - you should have 4 new buttons on the button of the screen
+   - Refresh the argoCD and delete the Pod.
+   - You should have 4 new buttons on the button of the screen
      1. "Set not Healthy"
      2. "Check liveliness"
      3. "Set not Ready"
      4. "Check readiness"
-   - the Site will look like this:
+   - The website will look like this:
      ![web2](https://raw.githubusercontent.com/rhilconsultants/Application-Deployment-Workshop/main/Class%20artifacts/lab2-part2-web2.png)
 
-   - Testing the Probes.(To better understand what is happing change the replica number from 3 to 1 in the values.yaml file).
+   - Testing the Probes. (To better understand what is happing change the replica number from 3 to 1 in the values.yaml file).
      1. With the ArgoCD ui open and the web page next to it, click the "Set not healthy" button, notice the Pod in the ArgoCD UI, and wait.
         - the pod should be terminated and a new pod will start instead.
      2. With the ArgoCD ui open and the web page next to it, click the "Set not Ready" button, and notice the Pod in the ArgoCD UI.
@@ -205,6 +205,6 @@
         ![pod events](https://raw.githubusercontent.com/rhilconsultants/Application-Deployment-Workshop/main/Class%20artifacts/lab2-part2-pod-events.png)
      4. Delete the pod from the ArgoCD ui to return the application to work again
 
-## Congertes You finshed Part 2
+## Congrats You finished Part 2
 
 ## Now Go to Part 3
