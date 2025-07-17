@@ -97,12 +97,12 @@
    git push
    ```
 
-2. go to ArgoCD ui and see if the change has been updated.
+2. Go to ArgoCD ui and see if the change has been updated.
 
    Navigate to the Application URL and see the new Page.
    ![Web1](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab2-part1-web1.png?raw=true)
 
-3. Now we will Generate the Config map Data directly from the html it self.
+3. Now we will Generate the Config map Data directly from the html itself.
 
    - Navigate to the ConfigMap.yaml in the helm/template folder.
    - Change the ConfigMap as following.
@@ -133,17 +133,17 @@
    git push
    ```
 
-4. Go to the ArgoCD ui and refresh and check if the ConfigMap has been updated.
+4. Go to the ArgoCD UI and refresh and check if the ConfigMap has been updated.
 
    - See that we now have a ConfigMap item in the argoCD.
    - Refresh or access the URL and see if anything changed
 
-5. Because that helm dont update the deployment for the ConfigMap updates, Delete the pod from the argoCD ui, and wait for it to start again.
+5. Because that helm don't update the deployment for the ConfigMap updates, Delete the pod from the argoCD UI, and wait for it to start again.
 
-   - after the new pod has started
-   - Access the url again.
+   - After the new pod has started
+   - Access the URL again.
    ![web2](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab2-part1-web2.png?raw=true)
 
-## Congertes You finshed Part 1 of Lab 2
+## Congrats You finished Part 1 of Lab 2
 
 ## Now Move over to Part 2
