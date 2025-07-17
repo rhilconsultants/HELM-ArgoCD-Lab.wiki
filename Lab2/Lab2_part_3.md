@@ -2,7 +2,7 @@
 
 ## In this lab we will Create a HELM Package and push it to our GitHub Packages
 
-for this step you need to make your github account token, [How to create github token](https://docs.github.com/en/enterprise-server@3.4/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token), Make sure that you have selected:
+For this step you need to make your github account token, [How to create github token](https://docs.github.com/en/enterprise-server@3.4/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token), Make sure that you have selected:
 ![Token-package](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/Github-Token-for-package.png)
 
 1. Navigate to your Helm folder, and run the following command:
@@ -19,7 +19,7 @@ for this step you need to make your github account token, [How to create github 
     helm registry login -u <<Git-Hub User name>> ghcr.io
     ```
 
-    after it copy and paste the token we have created in the beggining.
+    After it copy and paste the token we have created in the beginning.
     if everything is fine you should get "Login Succeeded" massage.
 
 3. Push the helm package to the ghcr.io server.
@@ -28,17 +28,17 @@ for this step you need to make your github account token, [How to create github 
     helm push <<Chart-Name>>.tgz oci://ghcr.io/<<Git-Hub User Name>>/helm
     ```
 
-    If everything is succesful we will get:
+    If everything is successful we will get:
     > Pushed: localhost:5000/helm-charts/mychart:0.1.0
     > Digest: sha256:ec5f08ee7be8b557cd1fc5ae1a0ac985e8538da7c93f51a51eff4b277509a723
 
-4. Now lets create a new folder in our Repository root, named "sub_chart"
+4. Now lets create a new folder in our repository root, named "sub_chart"
 
     ```Bash
     mkdir sub_chart
     ```
 
-    in the folder we will create the follwoing files:
+    In the folder we will create the following files:
 
     Chart.yaml
 
@@ -71,12 +71,12 @@ for this step you need to make your github account token, [How to create github 
           servicePort: 8080
     ```
 
-    and a 2 folders named "charts" and "templates", in each one of them create an empty file named ".gitkeep",
+    And a 2 folders named "charts" and "templates", in each one of them create an empty file named ".gitkeep",
     the folder and files should look something like this:
 
     ![subchart-folder](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/sub-chart-folder-n-files.png)
 
-    - *Dont forget to commit and push the new changes before continuing to the next step.*
+    - *Don't forget to commit and push the new changes before continuing to the next step.*
 
 5. Now we will create a new ArgoCD application, for the sub-chart.
 
@@ -86,7 +86,7 @@ for this step you need to make your github account token, [How to create github 
 
     - Application Name: user{n}-sub-chart
     - Project Name: default
-    - SYNC Policy: automatic, and check the Prune and self-heal check boxs
+    - SYNC Policy: automatic, and check the Prune and self-heal check boxes
 
     Under Source:
 
@@ -112,7 +112,7 @@ for this step you need to make your github account token, [How to create github 
       alias: deploy2
     ```
 
-    - edit the values.yaml file, add the deploy2 section:
+    - Edit the values.yaml file, add the deploy2 section:
 
     ```YAML
     deploy2: 
@@ -127,10 +127,10 @@ for this step you need to make your github account token, [How to create github 
         servicePort: 8080
     ```
 
-    After this sync or refresh of our sub-chart argo application, it will create a 2nd deployment service route and config-map.
+    After this, sync or refresh of our sub-chart argo application, it will create a 2nd deployment service route and config-map.
 
-    it should look like this:
+    It should look like this:
 
     ![Sub-chart-deployed](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/sub-chart-deployed.png)
 
-## Great Jog You have Finished Part 3
+## Great Job You have Finished Part 3
