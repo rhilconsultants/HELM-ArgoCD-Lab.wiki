@@ -25,12 +25,12 @@
         deployment: 5
    ```
 
-   - Update the Chart.yaml Version to 1.0.1 package the chart and push it to the ghcr registry.
+   - Update the Chart.yaml Version to 1.0.1, package the chart and push it to the ghcr registry.
 
-   - add this value also to the value file in the sub_chart as follows:
+   - Add this value also to the value file in the sub_chart as follows:
    - deploy1, with value 5
    - deploy2, with value 10
-   - update the Chart.yaml in the sub_chart folder with the new chart version 1.0.1
+   - Update the Chart.yaml in the sub_chart folder with the new chart version 1.0.1
 
    - Push to git and See what happens, Open the Helm sub-chart application in the ArgoCD UI and follow the sync steps, notice the sync flow.
 
@@ -42,7 +42,7 @@
       argocd.argoproj.io/sync-wave: '{{ .Values.argocd.syncwave.configmap }}'
     ```
 
-    add this new values to the value file, in both helm and sub_chart folder like this:
+    Add this new values to the value file, in both helm and sub_chart folder like this:
 
     ```YAML
     argocd:
@@ -57,12 +57,12 @@
    - in the helm folder update the index.html file
       - Update the index.html file again and see what happens.
         - Replace "testing automated rollout" with "ArgoCD SyncWaves"
-        - update the Chart.yaml file with a new version 1.0.3
-        - package and push the new chart to ghcr.
-        - update the chart.yaml in the sub_chart folder with the new version 1.0.3
+        - Update the Chart.yaml file with a new version 1.0.3
+        - Package and push the new chart to ghcr.
+        - Update the chart.yaml in the sub_chart folder with the new version 1.0.3
    Add, Commit and Push to the git.
 
-   make other changes to the index.html file, add another header.
+   Make other changes to the index.html file, add another header.
 
      ```html
      <h3>Testing sync waves</h3>
@@ -70,9 +70,9 @@
 
    - Update the chart version in the helm folder with a new version 1.0.4
    - Package the new version and push it to the ghcr registry
-   - update the Chart.yaml file under sub_chart folder, edit the version only to deploy1 dependency with the new chart 1.0.4
-   - push the new change and watch the flow in the ArgoCD.
-   - access both the deploy1 and deploy2 routes to see if they have different HTML files.
+   - Update the Chart.yaml file under sub_chart folder, edit the version only to deploy1 dependency with the new chart 1.0.4
+   - Push the new change and watch the flow in the ArgoCD.
+   - Access both the deploy1 and deploy2 routes to see if they have different HTML files.
 
 2. Let's add a Job that curls the service and checks if it works, we will add this job in our sub_chart template
 
@@ -106,7 +106,7 @@
       backoffLimit: 1
    ```
 
-   - add, commit and push to the git.
+   - Add, commit and push to the git.
 
    - Sync the sub-chart application, and check the test-url job pod log, it should print "healthy"
    - change the args and add a new env variable to the job.
@@ -127,11 +127,11 @@
 
    - Sync the Sub-chart and follow the test-url Job
 
-   - see that the sync is successful.✅💚
+   - See that the sync is successful.✅💚
 
    - Now change the value of the key test so it will fail the sync, Set test: Null
 
-   - sync the application and let the sync run.
+   - Sync the application and let the sync run.
 
    - Set the key, test: Healty, in the values.yaml file
 
@@ -160,7 +160,7 @@
      backoffLimit: 1
    ```
 
-   - create a new file name gh-details.yaml, for this step, you need to make your GitHub account token, [How to create GitHub token](https://docs.github.com/en/enterprise-server@3.4/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+   - Create a new file name gh-details.yaml, for this step, you need to make your GitHub account token, [How to create GitHub token](https://docs.github.com/en/enterprise-server@3.4/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
 
    ```YAML
    apiVersion: v1
@@ -174,7 +174,7 @@
      URL: {{ .Values.github.url | b64enc }} 
    ```
 
-   - create the following section in the top part of the values.yaml file, update the field with your details
+   - Create the following section in the top part of the values.yaml file, update the field with your details
 
    ```YAML
    ...
@@ -185,12 +185,12 @@
    ...
    ```
 
-   - if we store the GitHub token in our Repository GitHub will block the token, so we need to enter it directly in the ArgoCD UI.
+   - If we store the GitHub token in our Repository GitHub will block the token, so we need to enter it directly in the ArgoCD UI.
    - After the first sync, Open the application Details in the argoCD UI, change to the Parameters Tab, and enter your token in the token field.
    ![ArgoCD App params](https://raw.githubusercontent.com/rhilconsultants/Application-Deployment-Workshop/main/Class%20artifacts/lab3-part2-ui.png)
 
    - sync the application again...
-      - if everything was successful the test-url job should completed successfully.
+      - If everything was successful the test-url job should completed successfully.
       - Change the value of the test in the values.yaml file to "fail" so the url-test job will fail.
       - Click the refresh and then Sync buttons in the ArgoCD UI
       - After the Sync finishes see if there is a new Issue in the GitHub Portal.
