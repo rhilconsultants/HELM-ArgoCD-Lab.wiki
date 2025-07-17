@@ -2,7 +2,7 @@
 
 ## In this lab we will Automate Deployment from helm Changes
 
-## this lab will be diffrent, in this lab no code samples will be given and you will need to find the current solution by yourself
+## This lab will be different, in this lab no code samples will be given and you will need to find the current solution by yourself
 
 ---
 
@@ -10,20 +10,20 @@ We will Update our original chart under the Helm folder.
 
 1. Update the HELM chart values.yaml with the following and change the current value in the deployment file with the new helm template structure.
    - Set a new Parent Section named - "probes"
-     - create a sub section named - "readiness"
-       - create a key names - "path", with the value of the current path from the deployment file
-       - create a key names - "initialDelaySeconds", with the value of the current initialDelaySeconds from the deployment file
-       - create a key names - "timeoutSeconds", with the value of the current timeoutSeconds from the deployment file
-       - create a key names - "periodSeconds", with the value of the current periodSeconds from the deployment file
-       - create a key names - "successThreshold", with the value of the current successThreshold from the deployment file
-       - create a key names - "failureThreshold", with the value of the current failureThreshold from the deployment file
-     - create a sub section names - "liveness"
-       - create a key names - "path", with the value of the current path from the deployment file
-       - create a key names - "initialDelaySeconds", with the value of the current initialDelaySeconds from the deployment file
-       - create a key names - "timeoutSeconds", with the value of the current timeoutSeconds from the deployment file
-       - create a key names - "periodSeconds", with the value of the current periodSeconds from the deployment file
-       - create a key names - "successThreshold", with the value of the current successThreshold from the deployment file
-       - create a key names - "failureThreshold", with the value of the current failureThreshold from the deployment file
+     - Create a sub section named - "readiness"
+       - Create a key names - "path", with the value of the current path from the deployment file
+       - Create a key names - "initialDelaySeconds", with the value of the current initialDelaySeconds from the deployment file
+       - Create a key names - "timeoutSeconds", with the value of the current timeoutSeconds from the deployment file
+       - Create a key names - "periodSeconds", with the value of the current periodSeconds from the deployment file
+       - Create a key names - "successThreshold", with the value of the current successThreshold from the deployment file
+       - Create a key names - "failureThreshold", with the value of the current failureThreshold from the deployment file
+     - Create a sub section names - "liveness"
+       - Create a key names - "path", with the value of the current path from the deployment file
+       - Create a key names - "initialDelaySeconds", with the value of the current initialDelaySeconds from the deployment file
+       - Create a key names - "timeoutSeconds", with the value of the current timeoutSeconds from the deployment file
+       - Create a key names - "periodSeconds", with the value of the current periodSeconds from the deployment file
+       - Create a key names - "successThreshold", with the value of the current successThreshold from the deployment file
+       - Create a key names - "failureThreshold", with the value of the current failureThreshold from the deployment file
    - If you want to try working with tpl functions, replace all the templates with a tpl function
 
       ```YAML
@@ -33,7 +33,7 @@ We will Update our original chart under the Helm folder.
       ```
 
    - Set a new Parent Section named - "volume"
-     - create a sub section named - "mount"
+     - Create a sub section named - "mount"
        - create a key names - "path", with the value of the current mountPath from the deployment file
    - Add, commit and push to git to see if everything is working.
 
