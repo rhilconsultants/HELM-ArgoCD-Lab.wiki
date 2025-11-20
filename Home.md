@@ -1,4 +1,4 @@
-# Welcom to Application Deployment with ArgoCD and HELM Workshop
+# Welcome to Application Deployment with ArgoCD and HELM Workshop
 
 ![Lab logo](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/Workshop-logo.png?raw=true)
 

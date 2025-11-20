@@ -185,10 +185,10 @@
 
    Wait for argo to refresh and sync or just sync it manually.
 
-   Now wait for the bobbles you should have blue and green bubbles.
+   Now wait for the bubbles you should have blue and green bubbles.
 
    Add a 3rd color (i.e. "yellow) and see what happens.
 
-   Play with the service wights and see what happens to the bubbles on the page.
+   Play with the service weights and see what happens to the bubbles on the page.
 
 ## Great Job You have Finished the Bonus Lab
