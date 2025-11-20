@@ -151,6 +151,8 @@ spec:
 
 - Find the 'host:' key and copy the URL to the browser, with "http://" before the url.
 
+> **Note:** Make sure to explicitly use `http://` and not `https://` - browsers will default to https if you don't specify the protocol, which may cause connection issues.
+
 We should see our website
 ![hello-world](https://github.com/rhilconsultants/Application-Deployment-Workshop/blob/main/Class%20artifacts/lab1-part-1-web.png)
 
