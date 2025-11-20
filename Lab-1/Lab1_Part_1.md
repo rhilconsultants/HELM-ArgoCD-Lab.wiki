@@ -117,6 +117,8 @@ iii. Build the container image
 docker build . -t quay.io/<quay-userName>/<imageName>:v1
 ```
 
+> **Note:** Don't forget to remove the `<` and `>` characters after replacing them with your actual quay username and image name!
+
 And wait for it to finish
 
 Navigate to <www.quay.io>, and login with your quay username and password
