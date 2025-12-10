@@ -30,6 +30,24 @@ Welcome to this hands-on workshop! Before you dive into the labs, please read th
 
 ---
 
+## 📋 Prerequisites
+
+Before starting the labs, make sure you have the following accounts and tools ready:
+
+### Required Accounts:
+- **GitHub Account** - For creating repositories and storing code
+  - You'll also need to create a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) for Lab2 and Lab3
+- **Quay.io Account** - For storing container images
+  - Sign up at [quay.io](https://quay.io)
+  - Make note of your username for image tagging
+- **OpenShift Cluster Access** - You should have been provided with:
+  - Cluster URL
+  - Your assigned namespace (user{n}-application)
+  - Login credentials
+- **ArgoCD Access** - You should have access to the ArgoCD UI for your cluster
+
+---
+
 ## Lab-1
 
 - [Part 1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab1_Part_1)
@@ -45,5 +63,5 @@ Welcome to this hands-on workshop! Before you dive into the labs, please read th
 
 ## Lab3
 
-- [Lab-1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_Part1)
-- [Lab-2](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_part2)
+- [Part 1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_Part1)
+- [Part 2](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_part2)

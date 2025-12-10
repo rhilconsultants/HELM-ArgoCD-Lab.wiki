@@ -15,5 +15,5 @@
 
 ## Lab3
 
-- [Lab-1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_Part1)
-- [Lab-2](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_part2)
+- [Part 1](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_Part1)
+- [Part 2](https://github.com/rhilconsultants/HELM-ArgoCD-Lab/wiki/Lab3_part2)
